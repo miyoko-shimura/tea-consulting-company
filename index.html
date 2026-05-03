@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Ryokucha Consultancy | Japanese Tea for UK Hospitality</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --charcoal: #11100e;
+      --charcoal-2: #181613;
+      --charcoal-3: #211e19;
+      --cream: #fffaf0;
+      --cream-soft: #e9dfcf;
+      --gold: #c9a875;
+      --gold-bright: #e2c48f;
+      --sage: #74806b;
+      --line: rgba(201, 168, 117, 0.24);
+      --shadow: 0 32px 80px rgba(0, 0, 0, 0.48);
+
+      --img-hero: url('https://unsplash.com/photos/_ZH-GRbh0iE/download?force=true');
+      --img-leaves: url('https://unsplash.com/photos/oi09h9tliDo/download?force=true');
+      --img-matcha: url('https://unsplash.com/photos/O67Wut5Mlmk/download?force=true');
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 5%, rgba(201, 168, 117, 0.12), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(116, 128, 107, 0.14), transparent 32%),
+        var(--charcoal);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.04;
+    }
+
+    p {
+      margin: 0;
+      color: var(--cream-soft);
+      font-weight: 300;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .section {
+      position: relative;
+      padding: 120px 7vw;
+    }
+
+    .section-header {
+      max-width: 760px;
+      margin: 0 auto 58px;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      color: var(--gold-bright);
+      font-size: clamp(2.5rem, 5vw, 5rem);
+    }
+
+    .section-header p {
+      margin-top: 18px;
+      font-size: 1.05rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 {
+      transition-delay: 0.12s;
+    }
+
+    .delay-2 {
+      transition-delay: 0.24s;
+    }
+
+    .delay-3 {
+      transition-delay: 0.36s;
+    }
+
+    nav {
+      position: fixed;
+      z-index: 1000;
+      top: 18px;
+      left: 50%;
+      width: min(1120px, calc(100% - 36px));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border: 1px solid rgba(255, 250, 240, 0.1);
+      border-radius: 999px;
+      background: rgba(17, 16, 14, 0.3);
+      backdrop-filter: blur(18px);
+      transition: all 0.35s ease;
+    }
+
+    nav.scrolled {
+      top: 10px;
+      background: rgba(17, 16, 14, 0.88);
+      border-color: var(--line);
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-bright);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      text-decoration: none;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .logo-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(201, 168, 117, 0.08);
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: rgba(255, 250, 240, 0.82);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+      background: rgba(255, 250, 240, 0.05);
+    }
+
+    .nav-links .highlight {
+      color: var(--charcoal);
+      background: var(--gold-bright);
+    }
+
+    .nav-links .highlight:hover {
+      color: var(--charcoal);
+      background: var(--cream);
+    }
+
+    .cta-button,
+    .ghost-button,
+    .read-more,
+    button {
+      cursor: pointer;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 15px 28px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(226, 196, 143, 0.98), rgba(184, 145, 91, 0.98));
+      color: #15120f;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 16px 34px rgba(201, 168, 117, 0.16);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 48px rgba(201, 168, 117, 0.25);
+      background: linear-gradient(135deg, var(--cream), var(--gold-bright));
+    }
+
+    .ghost-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 15px 28px;
+      border: 1px solid rgba(255, 250, 240, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 250, 240, 0.04);
+      color: var(--cream);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: border-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
+    }
+
+    .ghost-button:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 140px 7vw 80px;
+      background-image:
+        linear-gradient(90deg, rgba(17, 16, 14, 0.88) 0%, rgba(17, 16, 14, 0.48) 50%, rgba(17, 16, 14, 0.72) 100%),
+        var(--img-hero);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .hero-grid {
+      width: min(1180px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(310px, 0.72fr);
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      max-width: 840px;
+      font-size: clamp(3.2rem, 5.4vw, 5.9rem);
+    }
+
+    .hero-copy p {
+      max-width: 680px;
+      margin: 26px 0 34px;
+      font-size: clamp(1rem, 1.6vw, 1.22rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-panel {
+      position: relative;
+      overflow: hidden;
+      min-height: 560px;
+      border: 1px solid rgba(255, 250, 240, 0.14);
+      border-radius: 32px;
+      background:
+        linear-gradient(180deg, rgba(255, 250, 240, 0.1), rgba(255, 250, 240, 0.02)),
+        var(--img-leaves) center / cover;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(17, 16, 14, 0.84));
+    }
+
+    .hero-panel-card {
+      position: absolute;
+      z-index: 2;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      padding: 22px;
+      border: 1px solid rgba(255, 250, 240, 0.14);
+      border-radius: 24px;
+      background: rgba(17, 16, 14, 0.68);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-panel-card h3 {
+      color: var(--gold-bright);
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .stats-strip {
+      width: min(1040px, calc(100% - 14vw));
+      margin: -48px auto 0;
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid rgba(255, 250, 240, 0.12);
+      border-radius: 28px;
+      background: rgba(24, 22, 19, 0.84);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .stat {
+      padding: 28px;
+      border-right: 1px solid rgba(255, 250, 240, 0.09);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold-bright);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--cream-soft);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    #vision {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+      gap: 64px;
+      align-items: center;
+      background: linear-gradient(180deg, var(--charcoal), var(--charcoal-2));
+    }
+
+    .vision-visual {
+      position: relative;
+      perspective: 1200px;
+    }
+
+    .vision-main-image {
+      position: relative;
+      min-height: 760px;
+      border: 1px solid rgba(255, 250, 240, 0.12);
+      border-radius: 34px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(17, 16, 14, 0.04), rgba(17, 16, 14, 0.48)),
+        var(--img-leaves) center / cover no-repeat;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.42);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .vision-main-image::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 28%, transparent 65%, rgba(201, 168, 117, 0.12));
+      pointer-events: none;
+    }
+
+    .vision-main-image::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 42%;
+      background: linear-gradient(180deg, transparent, rgba(17, 16, 14, 0.82));
+      pointer-events: none;
+    }
+
+    .vision-visual:hover .vision-main-image {
+      transform: rotateX(2deg) rotateY(-3deg) scale(1.01);
+      box-shadow: 0 42px 110px rgba(0, 0, 0, 0.5);
+    }
+
+    .vision-overlay-card {
+      position: absolute;
+      z-index: 2;
+      max-width: 280px;
+      padding: 18px 20px;
+      border: 1px solid rgba(255, 250, 240, 0.14);
+      border-radius: 22px;
+      background: rgba(17, 16, 14, 0.58);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      transition: transform 0.35s ease;
+    }
+
+    .vision-overlay-card.top {
+      top: 24px;
+      left: 24px;
+      animation: floatCard 5.5s ease-in-out infinite;
+    }
+
+    .vision-overlay-card.bottom {
+      right: 24px;
+      bottom: 24px;
+      animation: floatCard 6.2s ease-in-out infinite 0.4s;
+    }
+
+    .vision-kicker,
+    .vision-stat {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--gold-bright);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .vision-overlay-card strong {
+      display: block;
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      line-height: 1.1;
+    }
+
+    .vision-overlay-card p {
+      color: var(--cream-soft);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .vision-copy blockquote {
+      margin: 0 0 28px;
+      color: var(--gold-bright);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.6vw, 4.3rem);
+      line-height: 1.05;
+    }
+
+    .vision-copy p {
+      font-size: 1.05rem;
+    }
+
+    .signature {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 34px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .signature-thumb {
+      flex: 0 0 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--img-matcha) center / cover;
+    }
+
+    .signature strong {
+      display: block;
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+
+    .signature span {
+      color: var(--cream-soft);
+      font-size: 0.9rem;
+    }
+
+    @keyframes floatCard {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    #science {
+      background:
+        linear-gradient(rgba(17, 16, 14, 0.88), rgba(17, 16, 14, 0.94)),
+        var(--img-leaves) center / cover fixed;
+    }
+
+    .science-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .science-card {
+      min-height: 360px;
+      padding: 30px;
+      border: 1px solid rgba(255, 250, 240, 0.12);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 250, 240, 0.09), rgba(255, 250, 240, 0.035));
+      backdrop-filter: blur(16px);
+      transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .science-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(201, 168, 117, 0.46);
+      background: linear-gradient(180deg, rgba(201, 168, 117, 0.12), rgba(255, 250, 240, 0.04));
+    }
+
+    .science-card .number {
+      display: block;
+      margin-bottom: 86px;
+      color: rgba(226, 196, 143, 0.44);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .science-card h3 {
+      margin-bottom: 14px;
+      color: var(--cream);
+      font-size: 2rem;
+    }
+
+    .science-card span.highlight {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    #collection {
+      background: var(--charcoal-2);
+    }
+
+    .tea-showcase {
+      display: grid;
+      gap: 28px;
+    }
+
+    .tea-card {
+      display: grid;
+      grid-template-columns: 0.92fr 1fr;
+      min-height: 510px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 250, 240, 0.12);
+      border-radius: 34px;
+      background: var(--charcoal-3);
+      box-shadow: var(--shadow);
+    }
+
+    .tea-card:nth-child(even) {
+      grid-template-columns: 1fr 0.92fr;
+    }
+
+    .tea-card:nth-child(even) .tea-photo {
+      order: 2;
+    }
+
+    .tea-photo {
+      min-height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.8s ease, filter 0.8s ease;
+    }
+
+    .tea-card:hover .tea-photo {
+      transform: scale(1.05);
+      filter: brightness(1.08);
+    }
+
+    .tea-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(36px, 5vw, 72px);
+    }
+
+    .tea-body h3 {
+      color: var(--gold-bright);
+      font-size: clamp(2.3rem, 4vw, 4.5rem);
+    }
+
+    .tea-body h4 {
+      margin: 14px 0 22px;
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .tea-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tea-meta span {
+      padding: 8px 12px;
+      border: 1px solid rgba(201, 168, 117, 0.24);
+      border-radius: 999px;
+      color: var(--gold-bright);
+      background: rgba(201, 168, 117, 0.06);
+      font-size: 0.78rem;
+    }
+
+    .gyokuro {
+      background-image: var(--img-leaves);
+    }
+
+    .matcha {
+      background-image: var(--img-matcha);
+    }
+
+    .sencha {
+      background-image: var(--img-leaves);
+    }
+
+    #experience {
+      background:
+        linear-gradient(180deg, rgba(17, 16, 14, 0.62), rgba(17, 16, 14, 0.92)),
+        var(--img-matcha) center / cover fixed;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .experience-card {
+      min-height: 300px;
+      padding: 28px;
+      border: 1px solid rgba(255, 250, 240, 0.12);
+      border-radius: 28px;
+      background: rgba(17, 16, 14, 0.64);
+      backdrop-filter: blur(16px);
+    }
+
+    .experience-card h3 {
+      color: var(--gold-bright);
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .experience-card p {
+      font-size: 0.94rem;
+    }
+
+    #journal {
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+
+    #journal::before {
+      content: "";
+      position: absolute;
+      inset: 8% auto auto -12%;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 168, 117, 0.16), transparent 68%);
+      pointer-events: none;
+    }
+
+    .blog-toolbar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: -22px auto 42px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .blog-filter {
+      min-height: 42px;
+      padding: 10px 18px;
+      border: 1px solid rgba(255, 250, 240, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 250, 240, 0.04);
+      color: var(--cream-soft);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .blog-filter:hover,
+    .blog-filter.active {
+      transform: translateY(-2px);
+      border-color: rgba(226, 196, 143, 0.55);
+      background: rgba(201, 168, 117, 0.14);
+      color: var(--gold-bright);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .blog-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 640px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 250, 240, 0.12);
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(255, 250, 240, 0.07), rgba(255, 250, 240, 0.025)),
+        var(--charcoal-3);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(201, 168, 117, 0.48);
+      box-shadow: var(--shadow);
+    }
+
+    .blog-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(226, 196, 143, 0.18), transparent 28%, transparent 70%, rgba(116, 128, 107, 0.16));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .blog-card:hover::after {
+      opacity: 1;
+    }
+
+    .blog-img-wrap {
+      position: relative;
+      height: 300px;
+      flex: 0 0 300px;
+      overflow: hidden;
+    }
+
+    .blog-img {
+      width: 100%;
+      height: 100%;
+      background-image: var(--img-leaves);
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.01);
+      transition: transform 0.65s ease, filter 0.65s ease;
+    }
+
+    .blog-card:hover .blog-img {
+      transform: scale(1.08);
+      filter: brightness(1.08) saturate(1.08);
+    }
+
+    .blog-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(17, 16, 14, 0.72));
+    }
+
+    .blog-pill {
+      position: absolute;
+      z-index: 2;
+      left: 22px;
+      bottom: 20px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 250, 240, 0.18);
+      border-radius: 999px;
+      background: rgba(17, 16, 14, 0.62);
+      color: var(--gold-bright);
+      backdrop-filter: blur(12px);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .blog-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 30px;
+    }
+
+    .blog-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: rgba(233, 223, 207, 0.78);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .blog-meta span:not(:last-child)::after {
+      content: "·";
+      margin-left: 10px;
+      color: var(--gold);
+    }
+
+    .blog-content h3 {
+      margin: 0 0 18px;
+      color: var(--cream);
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      line-height: 1.02;
+    }
+
+    .blog-content p {
+      margin: 0;
+      color: var(--cream-soft);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .read-more {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 13px 18px;
+      border: 1px solid rgba(201, 168, 117, 0.35);
+      border-radius: 999px;
+      background: rgba(201, 168, 117, 0.08);
+      color: var(--gold-bright);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .read-more:hover {
+      transform: translateY(-2px);
+      background: var(--gold-bright);
+      color: var(--charcoal);
+    }
+
+    #contact {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(320px, 0.72fr);
+      gap: 58px;
+      align-items: center;
+      background: linear-gradient(135deg, var(--charcoal-2), var(--charcoal));
+    }
+
+    .contact-copy h2 {
+      color: var(--gold-bright);
+      font-size: clamp(2.7rem, 5vw, 5.7rem);
+    }
+
+    .contact-copy p {
+      max-width: 620px;
+      margin-top: 22px;
+      font-size: 1.05rem;
+    }
+
+    .contact-image-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .contact-thumb {
+      min-height: 220px;
+      border: 1px solid rgba(255, 250, 240, 0.1);
+      border-radius: 24px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .thumb-one {
+      background-image: var(--img-leaves);
+    }
+
+    .thumb-two {
+      background-image: var(--img-matcha);
+    }
+
+    .form-container {
+      padding: 36px;
+      border: 1px solid rgba(255, 250, 240, 0.12);
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255, 250, 240, 0.08), rgba(255, 250, 240, 0.035));
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 250, 240, 0.16);
+      border-radius: 16px;
+      background: rgba(17, 16, 14, 0.42);
+      color: var(--cream);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+      background: rgba(17, 16, 14, 0.68);
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 34px 7vw;
+      border-top: 1px solid rgba(201, 168, 117, 0.18);
+      background: #0d0c0b;
+    }
+
+    footer p {
+      font-size: 0.84rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .blog-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(7, 7, 6, 0.78);
+      backdrop-filter: blur(18px);
+    }
+
+    .blog-modal.open {
+      display: flex;
+    }
+
+    .blog-modal-dialog {
+      width: min(940px, 100%);
+      max-height: 88vh;
+      overflow: auto;
+      border: 1px solid rgba(255, 250, 240, 0.16);
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(33, 30, 25, 0.98), rgba(17, 16, 14, 0.98));
+      box-shadow: var(--shadow);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .blog-modal-dialog::-webkit-scrollbar {
+      display: none;
+    }
+
+    .blog-modal-image {
+      height: 360px;
+      background-image: var(--img-leaves);
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid rgba(255, 250, 240, 0.12);
+    }
+
+    .blog-modal-body {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 58px);
+    }
+
+    .blog-modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .blog-modal-meta span:not(:last-child)::after {
+      content: "·";
+      margin-left: 12px;
+      color: rgba(233, 223, 207, 0.55);
+    }
+
+    .blog-modal-body h2 {
+      margin-bottom: 24px;
+      color: var(--gold-bright);
+      font-size: clamp(2.6rem, 5vw, 5rem);
+    }
+
+    .blog-modal-body p {
+      margin: 0 0 24px;
+      color: var(--cream-soft);
+      font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+      line-height: 2;
+    }
+
+    .blog-modal-body blockquote {
+      margin: 36px 0;
+      padding-left: 26px;
+      border-left: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      line-height: 1.18;
+    }
+
+    .blog-modal-close {
+      position: fixed;
+      top: 34px;
+      right: 34px;
+      z-index: 3000;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255, 250, 240, 0.16);
+      border-radius: 50%;
+      background: rgba(17, 16, 14, 0.72);
+      color: var(--cream);
+      font-size: 1.5rem;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .blog-modal-close:hover {
+      background: var(--gold-bright);
+      color: var(--charcoal);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      #vision,
+      #contact,
+      .tea-card,
+      .tea-card:nth-child(even) {
+        grid-template-columns: 1fr;
+      }
+
+      .tea-card:nth-child(even) .tea-photo {
+        order: 0;
+      }
+
+      .science-grid,
+      .experience-grid,
+      .blog-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-panel {
+        min-height: 430px;
+      }
+
+      .vision-main-image {
+        min-height: 560px;
+      }
+
+      .stats-strip {
+        grid-template-columns: 1fr;
+        margin-top: 0;
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 250, 240, 0.09);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        align-items: flex-start;
+        border-radius: 24px;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+      }
+
+      #hero {
+        padding-top: 190px;
+        background-attachment: scroll;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .science-grid,
+      .experience-grid,
+      .blog-grid,
+      .contact-image-row {
+        grid-template-columns: 1fr;
+      }
+
+      .tea-photo {
+        min-height: 340px;
+      }
+
+      .vision-main-image {
+        min-height: 460px;
+      }
+
+      .vision-overlay-card {
+        max-width: 220px;
+        padding: 14px 16px;
+        border-radius: 18px;
+      }
+
+      .vision-overlay-card.top {
+        top: 16px;
+        left: 16px;
+      }
+
+      .vision-overlay-card.bottom {
+        right: 16px;
+        bottom: 16px;
+      }
+
+      .section {
+        padding: 86px 6vw;
+      }
+
+      .section-header {
+        margin-bottom: 38px;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .blog-modal {
+        padding: 12px;
+      }
+
+      .blog-modal-image {
+        height: 240px;
+      }
+
+      .blog-modal-close {
+        top: 18px;
+        right: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav id="navbar">
+    <a href="#hero" class="logo">
+      <span class="logo-mark">茶</span>
+      Ryokucha
+    </a>
+
+    <div class="nav-links">
+      <a href="#vision">Terroir</a>
+      <a href="#science">Science</a>
+      <a href="#collection">Collection</a>
+      <a href="#experience">Service</a>
+      <a href="#journal">Journal</a>
+      <a href="#contact" class="highlight">Enquiries</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="hero">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Kyoto to London</span>
+          <h1>Rare Japanese tea, curated for Britain’s most considered tables.</h1>
+          <p>
+            We source single-estate green teas and design elevated non-alcoholic pairing
+            experiences for fine dining, luxury hospitality, private members’ clubs,
+            and discerning sommeliers.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="cta-button">Request a Private Tasting →</a>
+            <a href="#collection" class="ghost-button">Explore the Collection</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal delay-1">
+          <div class="hero-panel-card">
+            <h3>Single-estate. Seasonal. Exacting.</h3>
+            <p>
+              Every introduction is selected for texture, aroma, cultivar character,
+              and service suitability.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="stats-strip reveal">
+      <div class="stat">
+        <strong>60–70°C</strong>
+        <span>Premium brewing range</span>
+      </div>
+
+      <div class="stat">
+        <strong>20+</strong>
+        <span>Days shaded for Gyokuro</span>
+      </div>
+
+      <div class="stat">
+        <strong>2</strong>
+        <span>Markets: Kyoto & London</span>
+      </div>
+    </div>
+
+    <section id="vision" class="section">
+      <div class="vision-visual reveal" id="visionVisual">
+        <div class="vision-main-image">
+          <div class="vision-overlay-card top">
+            <span class="vision-kicker">From Kyoto</span>
+            <strong>Single-estate Japanese green tea</strong>
+          </div>
+
+          <div class="vision-overlay-card bottom">
+            <span class="vision-stat">Seasonality</span>
+            <p>Freshness, terroir, and quiet precision for the British table.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vision-copy reveal delay-1">
+        <span class="eyebrow">The Vision</span>
+        <blockquote>
+          “True elegance begins in the soil, shaped by mist, shade, patience, and heat.”
+        </blockquote>
+
+        <p>
+          The British palate is evolving. As fine dining leans toward mindfulness,
+          purity, and complex non-alcoholic pairings, traditional tea service must
+          become more precise, more sensory, and more theatrical.
+        </p>
+
+        <div class="signature">
+          <div class="signature-thumb"></div>
+          <div>
+            <strong>Advisory-led sourcing</strong>
+            <span>Hospitality training, menu pairing, and seasonal procurement.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="science" class="section">
+      <div class="section-header reveal">
+        <span class="eyebrow">Brewing Intelligence</span>
+        <h2>The Science of Umami</h2>
+        <p>
+          Japanese green tea is not simply steeped. It is shaped by cultivar selection,
+          shade management, steaming, storage, water temperature, and service rhythm.
+        </p>
+      </div>
+
+      <div class="science-grid">
+        <article class="science-card reveal delay-1">
+          <span class="number">01</span>
+          <h3>L-Theanine & Catechins</h3>
+          <p>
+            Unfermented leaves retain profound levels of <span class="highlight">L-Theanine</span>,
+            creating a calm sweetness and savoury depth that can stand beside modern tasting menus.
+          </p>
+        </article>
+
+        <article class="science-card reveal delay-2">
+          <span class="number">02</span>
+          <h3>The Steaming Process</h3>
+          <p>
+            Japanese tea is fixed by steam rather than pan-firing.
+            Light <span class="highlight">Asamushi</span> expresses clarity,
+            while deep steaming produces lush body and vivid colour.
+          </p>
+        </article>
+
+        <article class="science-card reveal delay-3">
+          <span class="number">03</span>
+          <h3>Temperature is Paramount</h3>
+          <p>
+            Premium teas are brewed with restraint. Lower temperatures coax out sweetness
+            and umami while limiting aggressive bitterness and tannic harshness.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="collection" class="section">
+      <div class="section-header reveal">
+        <span class="eyebrow">The Curated Collection</span>
+        <h2>Leaves with presence, texture, and provenance.</h2>
+        <p>
+          A glimpse into the single-cultivar varieties we source for hospitality partners
+          seeking remarkable tea service.
+        </p>
+      </div>
+
+      <div class="tea-showcase">
+        <article class="tea-card reveal">
+          <div class="tea-photo gyokuro"></div>
+          <div class="tea-body">
+            <h3>Gyokuro 玉露</h3>
+            <h4>The pinnacle of Japanese green tea</h4>
+            <p>
+              Cultivated under heavy shade before harvest, Gyokuro produces a thick,
+              almost broth-like liquor with deep savoury sweetness, marine aromatics,
+              and quiet intensity.
+            </p>
+
+            <div class="tea-meta">
+              <span>Pairing: shellfish</span>
+              <span>Texture: syrupy</span>
+              <span>Service: 55–60°C</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tea-card reveal">
+          <div class="tea-photo matcha"></div>
+          <div class="tea-body">
+            <h3>Matcha 抹茶</h3>
+            <h4>Stone-ground emerald concentration</h4>
+            <p>
+              Made from shade-grown Tencha leaves, carefully de-veined and ground
+              in granite mills. Ideal for ceremonial service, patisserie, and refined
+              beverage programmes.
+            </p>
+
+            <div class="tea-meta">
+              <span>Pairing: white chocolate</span>
+              <span>Texture: creamy</span>
+              <span>Service: whisked</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tea-card reveal">
+          <div class="tea-photo sencha"></div>
+          <div class="tea-body">
+            <h3>Sencha 煎茶</h3>
+            <h4>Freshness, clarity, and green vitality</h4>
+            <p>
+              The backbone of Japanese tea culture. We select expressive Sencha lots for
+              restaurants that need accessible elegance, bright aromatics, and reliable
+              service performance.
+            </p>
+
+            <div class="tea-meta">
+              <span>Pairing: herbs</span>
+              <span>Texture: clean</span>
+              <span>Service: 65–70°C</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="section-header reveal">
+        <span class="eyebrow">Hospitality Support</span>
+        <h2>From tea list to table theatre.</h2>
+        <p>
+          We help teams move beyond token tea service and build an elegant,
+          commercially usable programme.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+        <article class="experience-card reveal delay-1">
+          <h3>Menu Pairing</h3>
+          <p>
+            Seasonal recommendations for tasting menus, chef’s tables, afternoon tea,
+            patisserie, and low/no-alcohol programmes.
+          </p>
+        </article>
+
+        <article class="experience-card reveal delay-2">
+          <h3>Staff Training</h3>
+          <p>
+            Brewing protocol, water temperature, tasting vocabulary, storytelling,
+            and practical front-of-house service rituals.
+          </p>
+        </article>
+
+        <article class="experience-card reveal delay-3">
+          <h3>Private Tastings</h3>
+          <p>
+            Guided introductions for owners, sommeliers, beverage directors,
+            and culinary teams seeking a differentiated offer.
+          </p>
+        </article>
+
+        <article class="experience-card reveal delay-3">
+          <h3>Supply Curation</h3>
+          <p>
+            Small-lot procurement with attention to freshness, storage, origin,
+            cultivar, and service consistency.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="journal" class="section">
+      <div class="section-header reveal">
+        <span class="eyebrow">The Journal</span>
+        <h2>Notes from estates, kitchens, and tasting rooms.</h2>
+        <p>
+          Insights into green tea, Japanese culture, and how these ideas can enrich
+          British hospitality.
+        </p>
+      </div>
+
+      <div class="blog-toolbar reveal delay-1">
+        <button class="blog-filter active" type="button" data-filter="all">All</button>
+        <button class="blog-filter" type="button" data-filter="aha">AHA!</button>
+        <button class="blog-filter" type="button" data-filter="culture">Culture</button>
+        <button class="blog-filter" type="button" data-filter="hospitality">Hospitality</button>
+      </div>
+
+      <div class="blog-grid" id="blogGrid"></div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="contact-copy reveal">
+        <span class="eyebrow">Enquiries</span>
+        <h2>Curate a tea experience worthy of your room.</h2>
+        <p>
+          To request a private tasting, staff training session, seasonal tea list,
+          or sourcing consultation, contact our UK advisory team.
+        </p>
+
+        <div class="contact-image-row">
+          <div class="contact-thumb thumb-one"></div>
+          <div class="contact-thumb thumb-two"></div>
+        </div>
+      </div>
+
+      <div class="form-container reveal delay-1">
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="venue">Venue Type</label>
+            <select id="venue" name="venue">
+              <option>Fine dining restaurant</option>
+              <option>Hotel or members’ club</option>
+              <option>Private event</option>
+              <option>Retail or wholesale enquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Tell us about your tea programme, service style, or tasting requirements."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="cta-button" style="width: 100%;">
+            Submit Enquiry →
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ryokucha Consultancy. Operating between Kyoto, Japan and London, UK.</p>
+
+    <div class="footer-links">
+      <a href="#hero">Top</a>
+      <a href="#collection">Collection</a>
+      <a href="#contact">Enquiries</a>
+    </div>
+  </footer>
+
+  <div class="blog-modal" id="blogModal" aria-hidden="true" role="dialog" aria-label="Blog article">
+    <div class="blog-modal-dialog">
+      <button class="blog-modal-close" type="button" aria-label="Close article">×</button>
+
+      <div class="blog-modal-image"></div>
+
+      <div class="blog-modal-body">
+        <div class="blog-modal-meta">
+          <span id="modalCategory"></span>
+          <span id="modalDate"></span>
+          <span id="modalReadTime"></span>
+        </div>
+
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const blogPosts = [
+      {
+        id: "umami",
+        category: "aha",
+        categoryLabel: "AHA!",
+        date: "May 12, 2026",
+        readTime: "6 min read",
+        title: "AHA! Why Green Tea Tastes Savoury",
+        excerpt:
+          "The surprising reason Japanese green tea can taste like broth, sea air, and spring vegetables rather than ordinary tea.",
+        body: `
+          <p>The first AHA! moment with Japanese green tea is often this: it does not always taste like what British drinkers expect “tea” to taste like. Premium Sencha and Gyokuro can feel savoury, rounded, and almost broth-like. This is especially surprising in the UK, where tea is often associated with briskness, milk, tannin, and comfort.</p>
+
+          <p>Japanese green tea belongs to a different sensory world. Its depth comes from the balance of amino acids, gentle bitterness, aroma, and texture. Shade-grown teas such as Gyokuro develop a deeper umami character because the leaves are protected from direct sunlight before harvest. This changes the chemistry of the leaf and preserves more sweetness and savoury complexity.</p>
+
+          <p>For a guest tasting Gyokuro for the first time, the experience can feel closer to a light stock, sea breeze, fresh peas, or spring vegetables than to a familiar cup of tea. That moment of surprise is powerful. It gives restaurants a way to introduce tea not as a soft drink alternative, but as a serious pairing medium.</p>
+
+          <blockquote>Japanese green tea can behave less like a refreshment and more like a quiet course in a tasting menu.</blockquote>
+
+          <p>In British hospitality, this opens a new pairing language. Instead of copying wine, green tea can sit beside seafood, herbs, asparagus, rice, dashi, cucumber, and light broths with remarkable subtlety. A cool or gently warm infusion can also change the rhythm of a meal, giving the guest a moment of calm between richer courses.</p>
+
+          <p>The key is restraint. Over-brewed green tea becomes bitter and thin, but carefully brewed green tea becomes soft, layered, and elegant. When served with attention to temperature and timing, it can feel completely at home in a fine dining room.</p>
+        `
+      },
+      {
+        id: "matchaCulture",
+        category: "culture",
+        categoryLabel: "Culture",
+        date: "April 28, 2026",
+        readTime: "7 min read",
+        title: "Matcha, Ritual, and British Afternoon Tea",
+        excerpt:
+          "How the quiet discipline of the Japanese tea ceremony can bring new elegance to a British hospitality tradition.",
+        body: `
+          <p>British afternoon tea and Japanese tea ceremony appear very different at first glance. One is associated with conversation, tiered stands, scones, cakes, and the relaxed luxury of the hotel lounge. The other is built around quiet gestures, seasonality, utensils, posture, and attention. Yet both traditions share something important: they turn drinking tea into an occasion.</p>
+
+          <p>The AHA! is that matcha is not only a drink. It is a choreography. The bowl is warmed, the powder is measured, the water is added, and the whisk moves with intention. Even before the guest tastes it, matcha has already created atmosphere. It asks the room to slow down.</p>
+
+          <p>For British hospitality, this creates an interesting opportunity. Matcha does not need to replace afternoon tea. Instead, it can enrich it. A hotel might offer a ceremonial matcha moment before sweets are served, or pair matcha with white chocolate, citrus, sesame, almond, or cream. The flavour is distinctive, but the ritual is what guests remember.</p>
+
+          <blockquote>Where British tea culture celebrates conversation, Japanese tea culture teaches attention.</blockquote>
+
+          <p>There is also a visual quality that suits modern hospitality. The colour of matcha is vivid and memorable. The sound of the whisk, the texture of the foam, and the contrast between green tea and pale ceramics all create a sense of quiet theatre. It feels refined without being loud.</p>
+
+          <p>The strongest experiences are not gimmicks. They respect both cultures. British afternoon tea brings generosity and sociability. Japanese tea culture brings precision and presence. Together, they can create a service style that feels familiar enough to welcome guests, but distinctive enough to make them pause.</p>
+        `
+      },
+      {
+        id: "kyusu",
+        category: "hospitality",
+        categoryLabel: "Hospitality",
+        date: "April 14, 2026",
+        readTime: "5 min read",
+        title: "The Kyusu Moment at the Table",
+        excerpt:
+          "Why a small Japanese teapot can make tea service feel as thoughtful and memorable as a wine pairing.",
+        body: `
+          <p>A kyusu is more than a teapot. In Japanese green tea service, it acts as a quiet instrument. It controls water flow, leaf movement, heat, and the final texture of the liquor. The form is practical, but it also creates a beautiful gesture at the table.</p>
+
+          <p>The side handle allows the server to pour with control and calmness. The broad interior gives Sencha and Gyokuro leaves enough room to open evenly. The built-in filter lets the liquor pour smoothly while keeping the softened leaves inside the pot. These details matter because Japanese green tea can change dramatically with small differences in technique.</p>
+
+          <p>In a restaurant, the kyusu also helps guests understand that the tea is being prepared with care. They can see the object, watch the pour, notice the colour, and smell the warmed leaf. This creates a point of attention, much like the presentation of a bottle or the finishing of a dish at the table.</p>
+
+          <blockquote>The best tea service is not dramatic because it is loud. It is dramatic because every movement feels intentional.</blockquote>
+
+          <p>For British dining rooms, this is especially valuable. Many guests are used to tea being served as a background comfort. A kyusu changes that expectation. It makes tea visible, tactile, and precise. It tells the guest that this is not an afterthought.</p>
+
+          <p>The goal is not to make service complicated. The goal is to make it meaningful. A simple, well-executed kyusu pour can add elegance to a tasting menu, a private dining experience, or a calm afternoon service.</p>
+        `
+      },
+      {
+        id: "shincha",
+        category: "culture",
+        categoryLabel: "Culture",
+        date: "April 05, 2026",
+        readTime: "6 min read",
+        title: "The Journey of Shincha",
+        excerpt:
+          "What Britain can learn from Japan’s celebration of the first spring harvest: freshness, seasonality, and restraint.",
+        body: `
+          <p>Shincha, the first tea of spring, is prized for its vivid freshness and fleeting character. It carries the energy of new growth: bright aromatics, soft sweetness, and a green vitality that feels unmistakably seasonal. In Japan, this first harvest is more than a product. It is a marker of time.</p>
+
+          <p>The AHA! for a British audience is cultural as much as culinary. Shincha can be understood in the same emotional language as the first asparagus, strawberries, wild garlic, or spring lamb. Its value comes partly from flavour, but also from timing. It arrives, it is celebrated, and then it passes.</p>
+
+          <p>This idea can be powerful for hospitality. A restaurant can use Shincha to create a limited seasonal moment. A hotel can introduce it as part of a spring tea service. A private dining room can present it as a quiet conversation between Japanese agriculture and British seasonality.</p>
+
+          <blockquote>Freshness is not simply a tasting note. With Shincha, freshness is the story.</blockquote>
+
+          <p>Because Shincha is delicate, it needs thoughtful handling. Storage, water temperature, brewing time, and service speed all affect the final cup. Served carelessly, it can lose its brightness. Served with attention, it feels alive.</p>
+
+          <p>For guests, Shincha offers a simple but memorable idea: tea can be seasonal. It can belong to a moment in the year. That idea is deeply Japanese, but it also resonates strongly with British food culture, where seasonal produce already carries emotional weight.</p>
+        `
+      }
+    ];
+
+    const navbar = document.getElementById("navbar");
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const blogGrid = document.getElementById("blogGrid");
+    const filterButtons = document.querySelectorAll(".blog-filter");
+
+    const modal = document.getElementById("blogModal");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalDate = document.getElementById("modalDate");
+    const modalReadTime = document.getElementById("modalReadTime");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeButton = document.querySelector(".blog-modal-close");
+
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    const revealOnScroll = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.14,
+        rootMargin: "0px 0px -40px 0px"
+      }
+    );
+
+    revealElements.forEach((element) => revealOnScroll.observe(element));
+
+    function renderPosts(filter = "all") {
+      const visiblePosts =
+        filter === "all"
+          ? blogPosts
+          : blogPosts.filter((post) => post.category === filter);
+
+      blogGrid.innerHTML = visiblePosts
+        .map((post) => {
+          return `
+            <article class="blog-card fade-in">
+              <div class="blog-img-wrap">
+                <div class="blog-img"></div>
+                <span class="blog-pill">${post.categoryLabel}</span>
+              </div>
+
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span>${post.date}</span>
+                  <span>${post.readTime}</span>
+                </div>
+
+                <h3>${post.title}</h3>
+                <p>${post.excerpt}</p>
+
+                <button class="read-more" type="button" data-id="${post.id}">
+                  Read Article →
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".read-more").forEach((button) => {
+        button.addEventListener("click", () => {
+          const post = blogPosts.find((item) => item.id === button.dataset.id);
+          openModal(post);
+        });
+      });
+    }
+
+    function openModal(post) {
+      if (!post) return;
+
+      modalCategory.textContent = post.categoryLabel;
+      modalDate.textContent = post.date;
+      modalReadTime.textContent = post.readTime;
+      modalTitle.textContent = post.title;
+      modalBody.innerHTML = post.body;
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        renderPosts(button.dataset.filter);
+      });
+    });
+
+    closeButton.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    const visionVisual = document.getElementById("visionVisual");
+    const visionMain = document.querySelector(".vision-main-image");
+
+    if (visionVisual && visionMain) {
+      visionVisual.addEventListener("mousemove", (event) => {
+        const rect = visionVisual.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const rotateY = ((x / rect.width) - 0.5) * 10;
+        const rotateX = ((y / rect.height) - 0.5) * -8;
+
+        visionMain.style.transform =
+          `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.01)`;
+      });
+
+      visionVisual.addEventListener("mouseleave", () => {
+        visionMain.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+      });
+    }
+
+    renderPosts();
+  </script>
+</body>
+</html>
